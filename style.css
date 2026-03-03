@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd700;
+    transform: scale(1.1);
+}
+
+/* ORTA KART */
+.container {
+    width: 80%;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* HARİTA */
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* ANİMASYON */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BAŞLIK EFEKTİ */
+h1 {
+    text-align: center;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 20px #ffd700; }
+}
+.egitim-listesi {
+    list-style: none;
+    padding: 0;
+}
+
+.egitim-listesi li {
+    background: rgba(255,255,255,0.2);
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.egitim-listesi li:hover {
+    transform: scale(1.03);
+    background: rgba(255,255,255,0.35);
+}
+/* HAKKIMDA PROFESYONEL TASARIM */
+
+.profil-alani {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.profil-foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #764ba2;
+    font-weight: bold;
+}
+
+.timeline {
+    position: relative;
+    margin-top: 30px;
+    padding-left: 20px;
+    border-left: 3px solid white;
+}
+
+.timeline-item {
+    margin-bottom: 20px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background: #ffd700;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    margin: 0;
+}
+
+.timeline-item span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+.iletisim-kart p {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+.iletisim-kart p:hover {
+    transform: scale(1.03);
+    background: rgba(255,255,255,0.35);
+}
+
+.iletisim-kart i {
+    margin-right: 10px;
+    color: #ffd700;
+    font-size: 18px;
+}
+
+.iletisim-kart a {
+    color: white;
+    text-decoration: none;
+}
+
+.iletisim-kart a:hover {
+    text-decoration: underline;
+}
+/* Haritayı büyüt */
+#map {
+    height: 600px;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* Şehir listesi hover efekti */
+.sehir-listesi {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+}
+
+.sehir-listesi li {
+    background: rgba(255,255,255,0.2);
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.sehir-listesi li:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.4);
+}

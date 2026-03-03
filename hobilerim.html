@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hobilerim</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="hakkimda.html">Hakkımda</a>
+    <a href="hobilerim.html">Hobilerim</a>
+    <a href="iletisim.html">İletişim</a>
+</nav>
+
+<div class="container">
+    <h1>Hobilerim</h1>
+
+    <p>Yeni şehirler keşfetmek ve farklı kültürleri tanımak en büyük hobilerimden biridir.</p>
+
+    
+
+    <div id="map"></div>
+</div>
+
+<script>
+    var map = L.map('map');
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Özel ikon
+    var customIcon = L.icon({
+        iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684908.png",
+        iconSize: [30, 30]
+    });
+
+    var cities = [
+        ["Ankara", 39.9334, 32.8597],
+        ["Erzurum", 39.9043, 41.2679],
+        ["Van", 38.4891, 43.4089],
+        ["Trabzon", 41.0015, 39.7178],
+        ["Samsun", 41.2867, 36.33],
+        ["Rize", 41.0201, 40.5234],
+        ["Bursa", 40.1885, 29.061],
+        ["Konya", 37.8746, 32.4932],
+        ["Eskişehir", 39.7667, 30.5256],
+        ["Belgrad", 44.7866, 20.4489],
+        ["Kocaeli", 40.7654, 29.9408],
+        ["Kars", 40.6013, 43.0975],
+        ["Iğdır", 39.9237, 44.045],
+        ["Ağrı", 39.7191, 43.0503],
+         ["İstanbul", 41.0082, 28.9784],
+        ["Yalova", 40.6550, 29.2769],
+        ["Afyonkarahisar", 38.7638, 30.5403]
+    ];
+
+    var bounds = [];
+
+    cities.forEach(function(city) {
+        var marker = L.marker([city[1], city[2]], {icon: customIcon})
+            .addTo(map)
+            .bindPopup("<b>" + city[0] + "</b><br>Ziyaret ettiğim şehir");
+        
+        bounds.push([city[1], city[2]]);
+    });
+
+    // Tüm şehirleri kapsayan zoom
+    map.fitBounds(bounds);
+
+</script>
+
+</body>
+</html>
